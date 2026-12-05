@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terminal-ai"
+version = "0.1.0"
+description = "A terminal-native Linux assistant powered by the Gemini API"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Terminal AI contributors" }]
+dependencies = [
+  "google-genai>=1.0.0",
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ai = "ai_cli.entry:main"
+
+[tool.setuptools.packages.find]
+include = ["ai_cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
