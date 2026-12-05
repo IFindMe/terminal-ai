@@ -39,7 +39,7 @@ def render_plan(plan: dict[str, Any]) -> None:
                 risk_label, risk_color = risk_styles.get(risk, ("UNCLASSIFIED", "yellow"))
                 console.print(
                     Panel(
-                        Syntax(f"$ {command}", "bash", theme="monokai", word_wrap=True),
+                        Syntax(f"$ {command}", "bash", theme="ansi_dark", word_wrap=True, background_color="default"),
                         title="[bold white]COMMAND[/bold white]",
                         subtitle=f"[bold {risk_color}]{risk_label}[/bold {risk_color}]",
                         border_style=risk_color,
