@@ -32,7 +32,7 @@ def render_plan(plan: dict[str, Any]) -> None:
         }
 
         for index, step in enumerate(steps, start=1):
-            console.print(f"\\n[bold cyan]{index}. {step.get('title', 'Step')}[/bold cyan]")
+            console.print(f"\n[bold cyan]{index}. {step.get('title', 'Step')}[/bold cyan]")
             command = step.get("command")
             if command:
                 risk = str(step.get("risk", "mutation"))
