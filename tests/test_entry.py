@@ -17,3 +17,12 @@ def test_context_alias(monkeypatch):
     monkeypatch.setattr(entry, "app", lambda: captured.setdefault("argv", sys.argv[:]))
     entry.main()
     assert captured["argv"] == ["ai", "context"]
+
+
+
+def test_update_is_dispatched_as_command(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(sys, "argv", ["ai", "update"])
+    monkeypatch.setattr(entry, "app", lambda: captured.setdefault("argv", sys.argv[:]))
+    entry.main()
+    assert captured["argv"] == ["ai", "update"]
