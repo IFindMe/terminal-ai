@@ -16,6 +16,7 @@ def test_parse_command_splits_arguments():
     "systemctl restart docker",
     "docker system prune -a",
     "find /tmp -delete",
+    "cat /etc/os-release",
     "cat /etc/os-release && id",
     "cat /etc/passwd | grep root",
     "echo hi > /tmp/file",
@@ -26,7 +27,6 @@ def test_mutating_or_shell_commands_are_not_auto_safe(command):
 
 @pytest.mark.parametrize("command", [
     "uname -a",
-    "cat /etc/os-release",
     "df -h",
     "free -h",
     "systemctl status docker",
