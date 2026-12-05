@@ -6,6 +6,7 @@ import subprocess
 
 import typer
 from rich.console import Console
+from rich.panel import Panel
 
 from . import __version__
 from .config import CONFIG_DIR, CONFIG_FILE, ENV_FILE, Settings
