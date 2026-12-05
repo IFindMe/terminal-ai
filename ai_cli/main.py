@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import json
-from typing import Optional
+import shutil
+import subprocess
 
 import typer
 from rich.console import Console
@@ -20,6 +21,8 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 console = Console(highlight=False)
+
+UPDATE_SOURCE = "git+https://github.com/IFindMe/terminal-ai.git@main"
 
 
 def _write_default_config() -> None:
@@ -83,6 +86,43 @@ def show_config() -> None:
     console.print(f"Provider: {settings.provider}")
     console.print(f"Model: {settings.model}")
     console.print(f"API key configured: {'yes' if Settings.api_key() else 'no'}")
+
+
+@app.command("update")
+def update() -> None:
+    """Update the global pipx installation from the official GitHub repository."""
+    pipx_path = shutil.which("pipx")
+    if pipx_path is None:
+        render_error("pipx was not found. Install pipx first, then run 'ai update' again.")
+        raise typer.Exit(code=1)
+
+    console.print(
+        Panel(
+            f"Installed version: [bold]{__version__}[/bold]\\n"
+            "Target: latest version on the official GitHub main branch",
+            title="[bold cyan]Update terminal-ai[/bold cyan]",
+            border_style="cyan",
+        )
+    )
+    console.print("[dim]Updating the global pipx installation...[/dim]")
+
+    try:
+        result = subprocess.run(
+            [pipx_path, "install", "--global", "--force", UPDATE_SOURCE],
+            check=False,
+        )
+    except OSError as exc:
+        render_error(f"Could not start pipx: {exc}")
+        raise typer.Exit(code=1) from exc
+
+    if result.returncode != 0:
+        render_error(f"Update failed (pipx exit code {result.returncode}).")
+        raise typer.Exit(code=result.returncode)
+
+    console.print(
+        "[bold green]Update installed successfully.[/bold green] "
+        "Run 'ai --version' to verify the installed version."
+    )
 
 
 @app.command()
