@@ -9,11 +9,14 @@ ai --context
 ai --explain "find /var/log -type f -mtime +7"
 ai -e "show docker service status"
 ai --auto "inspect disk and memory usage"
+ai update
 ```
 
 ## Features
 
 - Terminal-friendly, structured output (title, summary, prerequisites, ordered steps).
+- Commands appear in prominent syntax-highlighted blocks with explicit risk labels.
+- `ai update` updates the global pipx installation from the official GitHub `main` branch.
 - Detects Linux distribution, version, kernel, architecture, package manager, shell, user, and working directory.
 - Uses Google's official `google-genai` Python SDK.
 - Configurable Gemini model.
@@ -110,6 +113,19 @@ Remove it with:
 ```sh
 pipx uninstall --global terminal-ai
 ```
+
+
+### Update
+
+After changes are pushed to the official repository, update the global installation from any directory:
+
+```sh
+ai update
+ai --version
+```
+
+The updater uses pipx to reinstall from the official `IFindMe/terminal-ai` GitHub `main` branch. It does not modify `~/.config/ai/`, so your model settings and API key remain in place. Updating requires network access, Git, pipx, and permission to update the global pipx environment (normally root).
+
 
 ## Alternative: isolated installation for one user
 
