@@ -59,6 +59,8 @@ def render_plan(plan: dict[str, Any]) -> None:
         for item in notes:
             console.print(f"  • {item}")
     console.print()
+    console.rule(style="dim")
+    console.print()
 
 def render_error(message: str) -> None:
     console.print(f"[bold red]Error:[/bold red] {message}", style="red")
