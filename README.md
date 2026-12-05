@@ -41,7 +41,7 @@ Run the package installation as root (or prefix the commands with `doas` if that
 
 ```sh
 apk update
-apk add pipx
+apk add pipx git
 pipx install --global .
 ```
 
@@ -100,7 +100,7 @@ ai "how install docker"
 
 **System-wide executable, per-user configuration:** all users can invoke `/usr/local/bin/ai`, but each user has their own `~/.config/ai/` settings and API key. Run `ai setup` separately for each user. If you run `ai setup` as root, the files will be created under `/root/.config/ai/`.
 
-### Update or uninstall
+### Reinstall from a local checkout or uninstall
 
 From the project directory, update the global installation with:
 
@@ -204,6 +204,7 @@ ai --auto "inspect docker, disk space, memory and network"
 ai --context
 ai config
 ai setup
+ai update
 ai --json "how install docker"
 ai --explain "sudo systemctl status docker"
 ai --version
