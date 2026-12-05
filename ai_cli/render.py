@@ -5,7 +5,6 @@ from typing import Any
 from rich.console import Console
 from rich.panel import Panel
 from rich.syntax import Syntax
-from rich.text import Text
 
 console = Console(highlight=False, soft_wrap=True)
 
@@ -26,22 +25,32 @@ def render_plan(plan: dict[str, Any]) -> None:
     if steps:
         console.print()
         console.print("[bold]Steps[/bold]")
-        for index, step in enumerate(steps, start=1):
-            console.print(f"\n[bold cyan]{index}. {step.get('title', 'Step')}[/bold cyan]")
-            explanation = step.get("explanation")
-            if explanation:
-                console.print(f"   {explanation}")
+        risk_styles = {
+            "read_only": ("READ-ONLY", "green"),
+            "mutation": ("SYSTEM CHANGE", "yellow"),
+            "destructive": ("DESTRUCTIVE", "red"),
+        }
 
+        for index, step in enumerate(steps, start=1):
+            console.print(f"\\n[bold cyan]{index}. {step.get('title', 'Step')}[/bold cyan]")
             command = step.get("command")
             if command:
-                console.print(Syntax(str(command), "bash", theme="ansi_dark", word_wrap=True))
-                risk = step.get("risk", "mutation")
-                label = {
-                    "read_only": "[green]read-only[/green]",
-                    "mutation": "[yellow]system change[/yellow]",
-                    "destructive": "[bold red]destructive[/bold red]",
-                }.get(risk, "[yellow]unclassified[/yellow]")
-                console.print(f"   Risk: {label}")
+                risk = str(step.get("risk", "mutation"))
+                risk_label, risk_color = risk_styles.get(risk, ("UNCLASSIFIED", "yellow"))
+                console.print(
+                    Panel(
+                        Syntax(f"$ {command}", "bash", theme="monokai", word_wrap=True),
+                        title="[bold white]COMMAND[/bold white]",
+                        subtitle=f"[bold {risk_color}]{risk_label}[/bold {risk_color}]",
+                        border_style=risk_color,
+                        padding=(0, 1),
+                        expand=False,
+                    )
+                )
+
+            explanation = step.get("explanation")
+            if explanation:
+                console.print(f"[dim]{explanation}[/dim]")
 
     notes = plan.get("notes", [])
     if notes:
@@ -50,7 +59,6 @@ def render_plan(plan: dict[str, Any]) -> None:
         for item in notes:
             console.print(f"  • {item}")
     console.print()
-
 
 def render_error(message: str) -> None:
     console.print(f"[bold red]Error:[/bold red] {message}", style="red")
