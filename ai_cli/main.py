@@ -99,12 +99,16 @@ def update() -> None:
 
     console.print(
         Panel(
-            f"Installed version: [bold]{__version__}[/bold]\\n"
+            f"Installed version: [bold]{__version__}[/bold]\n"
             "Target: latest version on the official GitHub main branch",
             title="[bold cyan]Update terminal-ai[/bold cyan]",
             border_style="cyan",
         )
     )
+    if shutil.which("git") is None:
+        render_error("git was not found. Install Git first, then run 'ai update' again.")
+        raise typer.Exit(code=1)
+
     console.print("[dim]Updating the global pipx installation...[/dim]")
 
     try:
