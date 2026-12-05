@@ -4,7 +4,7 @@ import sys
 
 from .main import app
 
-COMMANDS = {"ask", "setup", "context", "config", "explain"}
+COMMANDS = {"ask", "setup", "context", "config", "explain", "update"}
 ROOT_OPTIONS = {"--help", "-h", "--version", "-V"}
 
 def main() -> None:
